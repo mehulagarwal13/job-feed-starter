@@ -1,4 +1,13 @@
 {
-  "rewrites": [{ "source": "/jobs", "destination": "/api/jobs" }],
-  "functions": { "api/jobs.py": { "includeFiles": "data/**" } }
+  "builds": [
+    {
+      "src": "api/jobs.py",
+      "use": "@vercel/python",
+      "config": { "includeFiles": ["data/**", "jobfeed/**"] }
+    }
+  ],
+  "routes": [
+    { "src": "/jobs", "dest": "/api/jobs.py" },
+    { "src": "/api/jobs", "dest": "/api/jobs.py" }
+  ]
 }
