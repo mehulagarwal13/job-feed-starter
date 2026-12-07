@@ -19,7 +19,11 @@ class JobsHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
-        if url.path.rstrip("/").removesuffix(".py") not in ("/jobs", "/api/jobs"):
+        path = url.path.rstrip("/").removesuffix(".py")
+        if path == "":
+            return self._send(200, {"endpoint": "GET /jobs?city=<city>&q=<title words>[&all=1]",
+                                    "example": "/jobs?city=Pune&q=analyst"})
+        if path not in ("/jobs", "/api/jobs"):
             return self._send(404, {"error": "not found", "try": "/jobs?city=Pune&q=analyst"})
         qs = parse_qs(url.query)
         arg = lambda k: (qs.get(k) or [None])[0]

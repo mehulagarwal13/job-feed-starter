@@ -7,7 +7,6 @@
     }
   ],
   "routes": [
-    { "src": "/jobs", "dest": "/api/jobs.py" },
-    { "src": "/api/jobs", "dest": "/api/jobs.py" }
+    { "src": "/(.*)", "dest": "/api/jobs.py" }
   ]
 }
